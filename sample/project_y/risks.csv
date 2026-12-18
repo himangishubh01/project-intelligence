@@ -1,0 +1,8 @@
+id,risk,impact,owner,mitigation,status
+R-1,Payment gateway is not certified in time,High,Suresh Babu,Keep the old provider as a fallback,Open
+R-2,Site slows down during festival sales,High,Farah Sheikh,Load test before launch,Open
+R-3,Scope keeps growing,High,Karan Mehta,Freeze scope after beta,Open
+R-4,Manual releases cause outages,Medium,Aditya Roy,Set up a CI pipeline,Open
+R-5,Few sellers join at launch,Medium,Divya Pillai,Onboard sellers early,Open
+R-6,Only one QA engineer,Medium,Karan Mehta,Hire a second tester,Open
+R-7,Old orders are lost in migration,High,Farah Sheikh,Take a full backup first,Closed

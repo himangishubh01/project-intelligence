@@ -1,0 +1,2 @@
+project_type,industry,methodology,complexity,priority,team_size,team_avg_experience_years,planned_budget_uah,planned_duration_months,planned_effort_hours,resource_utilization_pct,requirements_volatility_pct,dependency_count,vendor_count,risk_register_count,risk_mitigation_maturity_1_5,stakeholder_engagement_1_5,expected_change_requests,expected_team_turnover_pct,legacy_integration_required,data_quality_maturity_1_5,security_requirements_level_1_5,governance_maturity_1_5
+software,healthcare,Agile,medium,high,8,6.6,62000,10,12800,82,25,6,3,4,4,4.3,6,8,0,4,5,4

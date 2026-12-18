@@ -1,0 +1,21 @@
+id,task,assignee,status,due_date
+T-01,Collect requirements,Ananya Rao,Done,2026-03-11
+T-02,Design database,Vikram Shah,Done,2026-03-20
+T-03,Set up CI pipeline,Meera Iyer,Done,2026-03-29
+T-04,Build patient login,Arjun Nair,Done,2026-04-07
+T-05,Build doctor calendar,Sana Khan,Done,2026-04-16
+T-06,Build appointment booking,Rohit Das,Done,2026-04-25
+T-07,Add SMS reminders,Kavya Menon,Done,2026-05-04
+T-08,Add billing screen,Dev Patel,Done,2026-05-13
+T-09,Build admin dashboard,Ananya Rao,Done,2026-05-22
+T-10,Write API tests,Vikram Shah,Done,2026-05-31
+T-11,Add audit log,Meera Iyer,Done,2026-06-09
+T-12,Run security review,Arjun Nair,Done,2026-06-18
+T-13,Pilot at first clinic,Sana Khan,Done,2026-06-27
+T-14,Fix pilot feedback,Rohit Das,Done,2026-07-06
+T-15,Add report export,Kavya Menon,Done,2026-07-15
+T-16,Load testing,Dev Patel,Done,2026-07-24
+T-17,Train clinic staff,Ananya Rao,In Progress,2026-08-02
+T-18,Write user manual,Vikram Shah,In Progress,2026-08-11
+T-19,Second clinic rollout,Meera Iyer,In Progress,2026-08-20
+T-20,Final handover,Arjun Nair,To Do,2026-08-29

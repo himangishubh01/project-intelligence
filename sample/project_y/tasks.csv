@@ -1,0 +1,25 @@
+id,task,assignee,status,due_date
+T-01,Collect requirements,Karan Mehta,Done,2026-02-11
+T-02,Design storefront,Pooja Singh,Done,2026-02-20
+T-03,Build product catalogue,Imran Ali,Done,2026-03-01
+T-04,Build product search,Neha Verma,Done,2026-03-10
+T-05,Build shopping cart,Suresh Babu,Done,2026-03-19
+T-06,Build checkout,Tanvi Joshi,Done,2026-03-28
+T-07,Connect payment gateway,Aditya Roy,Done,2026-04-06
+T-08,Build order tracking,Ritu Jain,Done,2026-04-15
+T-09,Build seller dashboard,Manish Gupta,Done,2026-04-24
+T-10,Add coupons,Farah Sheikh,Done,2026-05-03
+T-11,Add reviews and ratings,Nikhil Pawar,Done,2026-05-12
+T-12,Add wishlist,Divya Pillai,Done,2026-05-21
+T-13,Build returns flow,Karan Mehta,In Progress,2026-05-30
+T-14,Write API tests,Pooja Singh,In Progress,2026-06-08
+T-15,Load testing,Imran Ali,In Progress,2026-06-17
+T-16,Security review,Neha Verma,To Do,2026-06-26
+T-17,Build mobile layout,Suresh Babu,To Do,2026-07-05
+T-18,Migrate old orders,Tanvi Joshi,To Do,2026-07-14
+T-19,Seller onboarding,Aditya Roy,To Do,2026-07-23
+T-20,Marketing pages,Ritu Jain,To Do,2026-08-01
+T-21,Beta launch,Manish Gupta,To Do,2026-08-10
+T-22,Fix beta feedback,Farah Sheikh,To Do,2026-08-19
+T-23,Public launch,Nikhil Pawar,To Do,2026-08-28
+T-24,Final handover,Divya Pillai,To Do,2026-09-06

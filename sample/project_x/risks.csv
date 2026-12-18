@@ -1,0 +1,5 @@
+id,risk,impact,owner,mitigation,status
+R-1,SMS provider outage stops reminders,Medium,Dev Patel,Add a second SMS provider,Open
+R-2,Clinic staff resist the new system,High,Ananya Rao,Run hands-on training sessions,Open
+R-3,Patient data leak,High,Vikram Shah,Encryption and quarterly security review,Closed
+R-4,Key developer leaves,Medium,Ananya Rao,Pair programming and written handover notes,Closed
