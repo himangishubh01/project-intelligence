@@ -51,12 +51,13 @@ def csv_rows_as_text(file_name, text):
     return lines
 
 
-def connect(password):
-    return psycopg.connect(host="localhost", port=5432, dbname="project_intel",
-                           user="postgres", password=password)
+def connect(password, host="localhost", port=5432, dbname="project_intel",
+            user="postgres", sslmode="prefer"):
+    return psycopg.connect(host=host, port=port, dbname=dbname, user=user,
+                           password=password, sslmode=sslmode)
 
 
-def ingest(source, name, password):
+def ingest(source, name, password, **db_options):
     files = read_project(source)
     if not files:
         raise SystemExit("No readable text or CSV files were found in this project.")
@@ -66,7 +67,7 @@ def ingest(source, name, password):
     metrics_text = files.get("metrics.csv", "")
     metrics = next(csv.DictReader(io.StringIO(metrics_text)), {}) if metrics_text else {}
 
-    with connect(password) as con:
+    with connect(password, **db_options) as con:
         # Re-ingesting a project replaces its old copy
         con.execute("DELETE FROM projects WHERE name = %s", (name,))
         project_id = con.execute(

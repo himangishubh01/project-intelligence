@@ -192,10 +192,32 @@ div[role="alert"] svg {fill: #c4b5fd !important;}
 </style>
 """, unsafe_allow_html=True)
 
+
+def get_secret(key, default=None):
+    """Reads a setting from Streamlit's private secrets (online). Returns the default on your computer."""
+    try:
+        return st.secrets.get(key, default)
+    except Exception:
+        return default
+
+
+DB_SETTINGS = {
+    "host": get_secret("DB_HOST", "localhost"),
+    "port": int(get_secret("DB_PORT", 5432)),
+    "dbname": get_secret("DB_NAME", "project_intel"),
+    "user": get_secret("DB_USER", "postgres"),
+    "sslmode": get_secret("DB_SSLMODE", "prefer"),
+}
+SAVED_PASSWORD = get_secret("DB_PASSWORD")
+UPLOAD_PASSCODE = get_secret("UPLOAD_PASSCODE")
+
 st.sidebar.title("🤖 Project Intelligence")
 page = st.sidebar.radio("Go to", ["🏠 Overview", "📤 Upload project", "💬 Ask questions",
                                   "⚖️ Compare X vs Y", "📈 Overrun forecast"])
-password = st.sidebar.text_input("PostgreSQL password", type="password")
+if SAVED_PASSWORD:
+    password = SAVED_PASSWORD
+else:
+    password = st.sidebar.text_input("PostgreSQL password", type="password")
 
 ROBOT_HTML = """
 <div class="robot-wrap">
@@ -216,8 +238,7 @@ if not password:
 
 
 def connect():
-    return psycopg.connect(host="localhost", port=5432, dbname="project_intel",
-                           user="postgres", password=password)
+    return psycopg.connect(password=password, **DB_SETTINGS)
 
 
 try:
@@ -395,6 +416,11 @@ def upload():
     hero("Upload a project", "Add any project to the system as a .zip file.")
     st.write("Put the project's documents, CSV files and metrics.csv at the top level of the zip, "
              "not inside a folder.")
+    if UPLOAD_PASSCODE:
+        entered = st.text_input("Upload passcode", type="password", placeholder="Ask the project owner")
+        if entered != UPLOAD_PASSCODE:
+            st.info("Enter the upload passcode to add a project.")
+            return
     name = st.text_input("Project name", placeholder="e.g. My Project")
     file = st.file_uploader("Project zip file", type=["zip"])
     if st.button("Save project", disabled=not (name.strip() and file)):
@@ -402,7 +428,7 @@ def upload():
             path = Path(folder) / "project.zip"
             path.write_bytes(file.getvalue())
             try:
-                ingest(path, name.strip(), password)
+                ingest(path, name.strip(), password, **DB_SETTINGS)
                 st.success(f"Saved '{name.strip()}'. Open Overview or Ask questions to see it.")
             except SystemExit as error:
                 st.error(str(error))
