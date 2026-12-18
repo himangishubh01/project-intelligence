@@ -1,5 +1,7 @@
 # Project Intelligence
 
+**[Open the live app](https://project-intelligence-ep9nakpdqcaknxpaicusws.streamlit.app/)**
+
 A student project that reads a software project's files, answers questions about them, predicts risk and budget overruns, and compares two projects side by side.
 
 ## What it does
@@ -8,6 +10,8 @@ A student project that reads a software project's files, answers questions about
 - **Overview:** risk prediction, task progress, and timeline and cost checks.
 - **Compare X vs Y:** says which project is predicted to be less risky, and why.
 - **Overrun forecast:** estimates the chance that a budget overruns by more than 30%.
+
+The live app is hosted on Streamlit Community Cloud and uses a hosted PostgreSQL database. Uploading a project needs a passcode, so only the project owner can add new projects.
 
 ## Built with
 Python, PostgreSQL, scikit-learn, Streamlit and Plotly.
